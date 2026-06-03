@@ -45,18 +45,33 @@ strategies:
 
 Use Maestro's `buy_only_contribution` execution mode to turn this target into
 monthly buy-only orders. In Symphony operator profiles this is normally resolved
-through `strategy_accounts.yaml`: Tranquillo maps to an execution sleeve whose
-`order_generation_mode` is `buy_only_contribution`, and that sleeve owns
-`contribution.monthly_budget` and `contribution.buy_day`. Standalone examples may
-still set `execution.contribution.monthly_budget` and
+through `strategy_accounts.yaml`: Tranquillo can map to one execution sleeve, or
+to an operator-owned `multi_account_contributions` group when one Tranquillo
+target must be allocated across several accounts. The app still emits one 60/40
+target; Maestro owns account routing, `contribution.monthly_budget`,
+`min_monthly_budget`, `max_monthly_budget`, and `buy_day`. Standalone examples
+may still set `execution.contribution.monthly_budget` and
 `execution.contribution.buy_day` directly.
+
+Symphony's Tranquillo v1 group uses the domestic ETF substitutes as one
+aggregate portfolio:
+
+- `kis_ps / tranquillo_ps`: fixed 500,000 KRW monthly buy, SCHD-like domestic ETF
+  only (`KODEX_US_DIVIDEND_DOWJONES`).
+- `kis_isa / tranquillo_isa`: 1,660,000-4,000,000 KRW monthly buy range, both
+  `TIGER_NASDAQ100_LEVERAGE` and `KODEX_US_DIVIDEND_DOWJONES` allowed.
+
+Maestro sums current holdings across the group accounts, applies the PS SCHD-like
+buy first when funded, and uses ISA cash to move the combined Tranquillo holdings
+toward the 60/40 target. It does not sell existing positions to force the target.
 
 If the Tranquillo execution sleeve opts in to `contribution.funding_request`, a
 monthly buy day with cash below `min_monthly_budget` creates a Telegram funding
 request instead of silently producing no order. The funding request is only an
-operator reminder to add cash; tapping `입금 완료` makes Maestro refresh cash and
-regenerate the signal, and any resulting orders still require separate Telegram
-approval.
+operator reminder to add cash. For variable-budget sleeves, the request can show
+both the minimum shortfall and the maximum target top-up. Tapping `입금 완료`
+makes Maestro refresh cash and regenerate the signal, and any resulting orders
+still require separate Telegram approval.
 
 ## Live Approval Preparation
 
