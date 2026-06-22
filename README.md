@@ -58,8 +58,10 @@ aggregate portfolio:
 
 - `kis_ps / tranquillo_ps`: fixed 500,000 KRW monthly buy, SCHD-like domestic ETF
   only (`KODEX_US_DIVIDEND_DOWJONES`).
-- `kis_isa / tranquillo_isa`: 1,660,000-4,000,000 KRW monthly buy range, both
-  `TIGER_NASDAQ100_LEVERAGE` and `KODEX_US_DIVIDEND_DOWJONES` allowed.
+- `kis_isa / tranquillo_isa`: at least 1,660,000 KRW is required before a monthly
+  buy can proceed; when cash is available, Telegram asks how much ISA cash to
+  use. Both `TIGER_NASDAQ100_LEVERAGE` and `KODEX_US_DIVIDEND_DOWJONES` are
+  allowed.
 
 Maestro sums current holdings across the group accounts, applies the PS SCHD-like
 buy first when funded, and uses ISA cash to move the combined Tranquillo holdings
@@ -68,10 +70,12 @@ toward the 60/40 target. It does not sell existing positions to force the target
 If the Tranquillo execution sleeve opts in to `contribution.funding_request`, a
 monthly buy day with cash below `min_monthly_budget` creates a Telegram funding
 request instead of silently producing no order. The funding request is only an
-operator reminder to add cash. For variable-budget sleeves, the request can show
-both the minimum shortfall and the maximum target top-up. Tapping `입금 완료`
-makes Maestro refresh cash and regenerate the signal, and any resulting orders
-still require separate Telegram approval.
+operator reminder to add cash. If the sleeve opts in to
+`contribution.budget_request` and cash is at or above the minimum, Maestro sends
+a separate Telegram budget request before generating orders. The operator can
+choose the minimum, the recommended monthly amount, the full available cash, or
+enter a custom `/budget <request_id> <amount>`. Budget selection only regenerates
+the signal; any resulting orders still require separate Telegram approval.
 
 ## Live Approval Preparation
 
