@@ -76,6 +76,11 @@ a separate Telegram budget request before generating orders. The operator can
 choose the minimum, the recommended monthly amount, the full available cash, or
 enter a custom `/budget <request_id> <amount>`. Budget selection only regenerates
 the signal; any resulting orders still require separate Telegram approval.
+Maestro applies the fee buffer once when calculating spendable account cash.
+Large selected budgets are split at the operator profile's per-order notional
+limit and remain subject to its independent daily notional and order-count
+limits. The operator profile must also keep its explicit KRX holiday list current
+so the 25th correctly rolls to the next trading day.
 
 ## Live Approval Preparation
 
