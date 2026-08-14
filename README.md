@@ -35,7 +35,7 @@ app fragment.
 
 ```yaml
 app_fragment_paths:
-  - /root/projects/Symphony/Virtuoso/Tranquillo/configs/fragments/tranquillo.yaml
+  - /home/symphony/virtuoso/virtuoso-tranquillo/configs/fragments/tranquillo.yaml
 
 strategies:
   - id: tranquillo
@@ -118,8 +118,8 @@ Install Tranquillo into the Maestro virtualenv before loading the strategy from 
 Maestro config:
 
 ```bash
-cd /root/projects/Symphony/Maestro
-uv pip install --python .venv/bin/python /root/projects/Symphony/Virtuoso/Tranquillo
+cd /home/symphony/maestro
+uv pip install --python .venv/bin/python /home/symphony/virtuoso/virtuoso-tranquillo
 ```
 
 Use a normal package install for operator rehearsals so Maestro does not depend
