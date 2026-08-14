@@ -100,6 +100,8 @@ def test_live_approval_example_config_loads_with_safe_defaults():
     assert config.approval.enabled is True
     assert config.approval.provider == "telegram"
     assert config.approval.require_approval is True
+    assert config.approval.telegram_allowed_chat_ids == [123456789]
+    assert config.approval.whitelisted_user_ids == [123456789]
     assert config.kis.enabled is True
     assert config.kis.provider == "kis"
     assert [item.value for item in config.kis.effective_broker_products()] == ["kis_domestic_stock"]
